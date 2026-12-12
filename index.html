@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aetheris Store & Booking Hub — Retail Operations & Client Scheduling</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F6F5F0',
+            stoneBorder: '#E4E2D8',
+            emeraldDeep: '#0F4C3A',
+            emeraldHover: '#0A3629',
+            terracotta: '#D96B43',
+            terracottaHover: '#C25A34',
+            charcoal: '#1A1D1B',
+            slateSage: '#5C6460',
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(26, 29, 27, 0.05), 0 1px 3px 0 rgba(26, 29, 27, 0.03)',
+            elevated: '0 14px 34px -6px rgba(15, 76, 58, 0.12), 0 4px 12px -2px rgba(26, 29, 27, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F6F5F0;
+      color: #1A1D1B;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5D2C6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8B4A4;
+    }
+    .view-transition {
+      animation: fadeSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emeraldDeep selection:text-white">
+
+  <!-- Top Store Status Strip -->
+  <div class="bg-emeraldDeep text-white/90 text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span id="storeStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Store Open • Accepting Walk-Ins & Slots
+        </span>
+        <span class="hidden md:inline text-white/60">|</span>
+        <span id="headerBranchAddress" class="hidden md:inline text-white/80">Plot 14-C, Zamzama Commercial Lane 4, Clifton, Karachi</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px] text-white/80">
+        <span id="liveClockDisplay">Sat, 12 Dec • 11:30 AM</span>
+        <button onclick="resetDemoData()" class="underline decoration-white/40 hover:decoration-white hover:text-white transition" title="Restore initial sample records">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stoneBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        
+        <!-- Brand Identity & Branch Switcher -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('overview')">
+            <!-- Custom Geometric SVG Brand Mark -->
+            <div class="w-10 h-10 rounded-xl bg-emeraldDeep flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 3L24 9V19L14 25L4 19V9L14 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M14 3V14M14 14L24 9M14 14L4 9" stroke="#D96B43" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="2.5" fill="#F6F5F0"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-charcoal leading-none">Aetheris Store &amp; Booking Hub</h1>
+                <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-alabaster border border-stoneBorder text-slateSage font-semibold">v2.4</span>
+              </div>
+              <p class="text-xs text-slateSage mt-0.5">Retail Operations &amp; Client Scheduling</p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick CTA -->
+          <button onclick="openBookingModal()" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-xs font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            <span>New Booking</span>
+          </button>
+        </div>
+
+        <!-- Center & Right Controls: Branch Switcher, Global Search, New Booking CTA -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <!-- Store Branch Selector -->
+          <div class="relative flex-1 sm:flex-initial min-w-[215px]">
+            <select id="branchSelector" onchange="handleBranchChange()" aria-label="Select Store Branch"
+              class="w-full appearance-none bg-alabaster hover:bg-[#EFECE4] border border-stoneBorder text-charcoal text-xs font-semibold rounded-xl pl-8 pr-8 py-2.5 focus:outline-none focus:ring-2 focus:ring-emeraldDeep/20 focus:border-emeraldDeep transition cursor-pointer">
+              <option value="clifton">Flagship Store — Clifton Branch</option>
+              <option value="gulberg">Studio Outlet — Gulberg III</option>
+            </select>
+            <svg class="w-4 h-4 text-emeraldDeep absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/>
+            </svg>
+            <svg class="w-3.5 h-3.5 text-slateSage absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+            </svg>
+          </div>
+
+          <!-- Global Search Input -->
+          <div class="relative flex-1 sm:w-64">
+            <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search BK-ID, client, service..."
+              class="w-full bg-alabaster border border-stoneBorder text-charcoal placeholder-slateSage/75 text-xs rounded-xl pl-8 pr-7 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep/20 focus:border-emeraldDeep transition" />
+            <svg class="w-4 h-4 text-slateSage absolute left-2.5 top-1/2 -translate-y-1/2 pointer
